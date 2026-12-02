@@ -281,11 +281,11 @@
                 app.updateLayerControl();
             });
             
-            // Add the Trafford Locality boundaries to the map - useful for planning work, service-provision etc.
-            labAjax('https://www.trafforddatalab.io/spatial_data/council_defined/2023/trafford_localities_full_resolution.geojson', function (data) {
+            // Add the Trafford Neighbourhoods (formerly known as Localities) boundaries to the map - useful for planning work, service-provision etc.
+            labAjax('https://www.trafforddatalab.io/spatial_data/council_defined/2026/trafford_neighbourhoods_full_resolution.geojson', function (data) {
                 app.labelLayer = new L.LayerGroup();
 
-                app.overlayLayers['3. Trafford Localities'] = L.geoJSON(data, {
+                app.overlayLayers['3. Trafford Neighbourhoods'] = L.geoJSON(data, {
                     attribution: app.attributionOS,
                     style: app.styleBoundary,
                     onEachFeature: function (feature, layer) {
@@ -293,7 +293,7 @@
                     }
                 });
 
-                app.overlayLayers['3a. Trafford Localities: Labels'] = app.labelLayer;
+                app.overlayLayers['3a. Trafford Neighbourhoods: Labels'] = app.labelLayer;
 
                 app.updateLayerControl();
             });
